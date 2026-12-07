@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { FadeContent, SplitText, TextType, ShinyText, CountUp, SpotlightCard, Magnet, Marquee, Particles, useInView } from './reactbits.jsx'
+import { FadeContent, SplitText, TextType, ShinyText, CountUp, SpotlightCard, Magnet, Marquee, Particles, FlowLines, useInView } from './reactbits.jsx'
 import avatar from './avatar.jpg'
 import v1 from './video1.jpg'
 import v2 from './video2.jpg'
@@ -70,6 +70,7 @@ export default function App() {
   return (
     <>
       <Particles />
+      <FlowLines />
       <div id="xh" ref={xh}><i /><i /><i /><i /></div>
 
       <nav>

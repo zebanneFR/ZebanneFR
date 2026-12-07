@@ -143,3 +143,54 @@ export function Particles({ count = 60 }) {
   }, [])
   return <canvas id="bg" ref={ref} />
 }
+
+// Lignes de flux : des lignes ondulantes qui coulent sur toute la page et se courbent vers le curseur.
+export function FlowLines({ lines = 16 }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const c = ref.current
+    const x = c.getContext('2d')
+    let W, H, dpr, mx = -999, my = -999, sx = -999, sy = -999, raf, t = 0
+    const L = Array.from({ length: lines }, (_, i) => ({
+      k: i / (lines - 1), ph: Math.random() * 6.28,
+      f1: 0.003 + Math.random() * 0.002, f2: 0.007 + Math.random() * 0.004,
+      a1: 30 + Math.random() * 40, a2: 10 + Math.random() * 20, s: 0.4 + Math.random() * 0.5,
+    }))
+    const rs = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2)
+      W = innerWidth; H = innerHeight
+      c.width = W * dpr; c.height = H * dpr
+      x.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+    const mm = (e) => {
+      mx = e.clientX; my = e.clientY
+      if (sx === -999) { sx = mx; sy = my }
+    }
+    const draw = () => {
+      x.clearRect(0, 0, W, H)
+      sx += (mx - sx) * 0.08; sy += (my - sy) * 0.08
+      const g = x.createLinearGradient(0, 0, W, 0)
+      g.addColorStop(0, 'rgba(46,168,255,.5)'); g.addColorStop(0.5, 'rgba(143,225,255,.3)'); g.addColorStop(1, 'rgba(111,92,255,.5)')
+      x.strokeStyle = g; x.lineWidth = 1.2
+      L.forEach((l) => {
+        const by = H * (0.1 + 0.8 * l.k)
+        x.beginPath()
+        for (let px = 0; px <= W + 8; px += 8) {
+          let y = by + Math.sin(px * l.f1 + t * l.s + l.ph) * l.a1 + Math.sin(px * l.f2 - t * l.s * 1.3) * l.a2
+          const dx = px - sx, dy = y - sy
+          y -= dy * Math.exp(-(dx * dx + dy * dy) / (2 * 140 * 140)) * 0.35
+          if (px === 0) x.moveTo(px, y); else x.lineTo(px, y)
+        }
+        x.stroke()
+      })
+      t += 0.012
+    }
+    const loop = () => { draw(); raf = requestAnimationFrame(loop) }
+    rs()
+    addEventListener('resize', rs)
+    addEventListener('mousemove', mm)
+    if (reduced()) draw(); else loop()
+    return () => { cancelAnimationFrame(raf); removeEventListener('resize', rs); removeEventListener('mousemove', mm) }
+  }, [])
+  return <canvas className="fl" ref={ref} />
+}
