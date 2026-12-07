@@ -1,0 +1,8 @@
+Site ZebanneFR en React (Vite) - composants animes dans le style React Bits
+
+Mise a jour : dans ton depot GitHub, Add file > Upload files, glisse TOUS les fichiers (sans dossier),
+puis Commit changes. Vercel construit le site tout seul (vercel.json est inclus).
+
+Tester chez toi (optionnel, necessite Node.js) :
+  npm install
+  npm run dev
