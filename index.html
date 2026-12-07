@@ -84,6 +84,12 @@ summary{cursor:pointer;padding:16px 20px;font-family:var(--hd);font-weight:500;l
 summary::after{content:"+";color:var(--blue);font-size:1.3rem;line-height:1}
 details[open] summary::after{content:"–"}
 details p{margin:0;padding:0 20px 18px;color:var(--muted)}
+.note{max-width:620px;margin:0 auto 26px;padding:12px 18px;border-left:3px solid var(--violet);background:rgba(111,92,255,.14);text-align:left;color:var(--text);font-size:.95rem}
+.tw{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:34px;border:1px solid rgba(145,70,255,.5);background:linear-gradient(135deg,rgba(145,70,255,.22),var(--panel))}
+.tw h3{font-family:var(--hd);font-size:1.6rem;margin:0 0 6px}.tw p{margin:0 0 6px;color:var(--muted)}
+.btn.p{background:#9146ff;color:#fff}.btn.p:hover{background:#b085ff}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tags span{border:1px solid rgba(145,70,255,.6);padding:2px 12px;font-size:.85rem;color:#cdb6ff}
+@media(max-width:760px){.tw{grid-template-columns:1fr}}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 @media(max-width:640px){nav .links a:not(.keep){display:none}#xh{display:none}}
@@ -100,6 +106,7 @@ details p{margin:0;padding:0 20px 18px;color:var(--muted)}
     <a href="#videos" data-go="videos">Vidéos</a>
     <a href="#jeux" data-go="jeux">Jeux</a>
     <a href="#squad" data-go="squad">La squad</a>
+    <a href="#twitch" data-go="twitch">Twitch</a>
     <a href="#apropos" data-go="apropos">À propos</a>
     <a href="#faq" data-go="faq">FAQ</a>
     <a class="keep" href="https://www.youtube.com/@ZebanneFR?sub_confirmation=1" data-ext>S’abonner</a>
@@ -111,8 +118,10 @@ details p{margin:0;padding:0 20px 18px;color:var(--muted)}
     <img class="av" src="avatar.jpg" alt="Avatar de ZebanneFR">
     <h1>ZEBANNEFR</h1>
     <div class="sub" id="typed"></div>
-    <p>Du CS2, du Minecraft et des jeux entre amis. Chaque vidéo, je progresse un peu plus au montage.</p>
+    <p>Du CS2, du Minecraft, du Valorant et des jeux entre amis. Chaque vidéo, je progresse un peu plus au montage.</p>
+    <div class="note">Petite précision : je publie rarement. Ça fait plusieurs mois sans nouvelle vidéo ni projet en cours. Les lives Twitch sont aussi occasionnels.</div>
     <a class="btn" href="https://www.youtube.com/@ZebanneFR" data-ext>Voir la chaîne</a>
+    <a class="btn p" href="https://www.twitch.tv/zebanne_fr" data-ext>Mon Twitch</a>
     <a class="btn o" href="#videos" data-go="videos">Voir les vidéos</a>
   </div>
 </header>
@@ -121,7 +130,8 @@ details p{margin:0;padding:0 20px 18px;color:var(--muted)}
   <div class="stats">
     <div class="stat"><b data-n="22">0</b><span>abonnés</span></div>
     <div class="stat"><b data-n="5">0</b><span>vidéos</span></div>
-    <div class="stat"><b data-n="3">0</b><span>jeux joués</span></div>
+    <div class="stat"><b data-n="4">0</b><span>jeux joués</span></div>
+    <div class="stat"><b>Rare</b><span>rythme de publication</span></div>
     <div class="stat"><b>FR</b><span>contenu en français</span></div>
   </div>
 </section>
@@ -146,6 +156,7 @@ details p{margin:0;padding:0 20px 18px;color:var(--muted)}
     <div class="game"><h3>Counter-Strike 2</h3><p>Le jeu principal : parties chill, teamplay et quelques clutchs.</p></div>
     <div class="game"><h3>Minecraft</h3><p>Mods, TNT et grosses bêtises à plusieurs.</p></div>
     <div class="game"><h3>R.E.P.O</h3><p>Jeu coop d’horreur où on panique ensemble.</p></div>
+    <div class="game"><h3>Valorant</h3><p>Surtout en live sur Twitch, entre deux parties de CS2.</p></div>
     <div class="game"><h3>Prochainement</h3><p>D’autres jeux arriveront au fil du temps.</p></div>
   </div>
 </section>
@@ -158,12 +169,25 @@ details p{margin:0;padding:0 20px 18px;color:var(--muted)}
   </div>
 </section>
 
+<section id="twitch" class="rv">
+  <h2>Sur Twitch</h2>
+  <div class="tw">
+    <div>
+      <h3>zebanne_fr</h3>
+      <p>Des lives occasionnels où je joue un peu de tout, sans programme fixe : CS2, Valorant et ce qui me passe par la tête.</p>
+      <p>Je débute en live, donc chaque stream est une occasion d’apprendre.</p>
+      <div class="tags"><span>CS2</span><span>Valorant</span><span>Random</span><span>Lives rares</span></div>
+    </div>
+    <a class="btn p" href="https://www.twitch.tv/zebanne_fr" data-ext>Ouvrir Twitch</a>
+  </div>
+</section>
+
 <section id="apropos" class="rv">
   <h2>À propos</h2>
   <div class="two">
     <div>
       <p>Salut, moi c’est Zebanne. Sur la chaîne, tu trouves du CS2 et des jeux entre amis, avec d’autres jeux qui arrivent au fil du temps.</p>
-      <p>Je débute en montage : chaque vidéo est une occasion d’apprendre et de faire mieux que la précédente. Ici on joue pour s’amuser, sans prise de tête.</p>
+      <p>Je débute en montage : chaque vidéo est une occasion d’apprendre et de faire mieux que la précédente. Ici on joue pour s’amuser, sans prise de tête. Je publie rarement : il peut se passer plusieurs mois entre deux vidéos, et les lives sont occasionnels.</p>
     </div>
     <div class="goal">
       <h3>Objectif : 100 abonnés</h3>
@@ -175,16 +199,18 @@ details p{margin:0;padding:0 20px 18px;color:var(--muted)}
 
 <section id="faq" class="rv">
   <h2>Questions fréquentes</h2>
-  <details><summary>Quels jeux sont sur la chaîne ?</summary><p>Surtout CS2, mais aussi Minecraft et R.E.P.O. D’autres jeux arriveront avec le temps.</p></details>
+  <details><summary>Quels jeux sont sur la chaîne ?</summary><p>Surtout CS2, mais aussi Minecraft, R.E.P.O et Valorant sur Twitch. D’autres jeux arriveront avec le temps.</p></details>
+  <details><summary>Quand sont tes lives ?</summary><p>Il n’y a pas d’horaire fixe : je lance un live Twitch quand j’ai envie. Suis la chaîne sur Twitch pour recevoir la notification.</p></details>
   <details><summary>Je peux jouer avec toi ?</summary><p>Les vidéos se font surtout entre amis. Écris-moi en commentaire sous une vidéo, je lis tout.</p></details>
-  <details><summary>Quand sort la prochaine vidéo ?</summary><p>Il n’y a pas de rythme fixe pour l’instant. Abonne-toi et active la cloche pour ne rien rater.</p></details>
+  <details><summary>Quand sort la prochaine vidéo ?</summary><p>Je publie rarement et je n’ai aucun projet en cours pour l’instant. Abonne-toi et active la cloche pour être prévenu si ça repart.</p></details>
   <details><summary>Comment soutenir la chaîne ?</summary><p>Un like, un commentaire, un partage et un abonnement : ça aide énormément quand on débute.</p></details>
 </section>
 
 <div class="cta rv">
   <h2>Rejoins l’aventure</h2>
-  <p class="lead" style="margin:0 auto 22px">Abonne-toi, like et commente pour soutenir la chaîne.</p>
+  <p class="lead" style="margin:0 auto 22px">Abonne-toi sur YouTube, suis-moi sur Twitch et passe un petit coucou en commentaire.</p>
   <a class="btn" href="https://www.youtube.com/@ZebanneFR?sub_confirmation=1" data-ext>S’abonner</a>
+  <a class="btn p" href="https://www.twitch.tv/zebanne_fr" data-ext>Suivre sur Twitch</a>
   <a class="btn o" href="https://www.youtube.com/@ZebanneFR" data-ext>Ouvrir sur YouTube</a>
   <div class="url">Le lien ne s’ouvre pas ? <code>youtube.com/@ZebanneFR</code> <button class="btn o" id="cp" style="padding:8px 16px;margin:0">Copier le lien</button></div>
 </div>
